@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Home</title>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+                <li><a class="active" href="./index.html">Home</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Hello, my name is Juliana</h1>
+                <h2>Welcome to my portfolio</h2>
+            </div>
+            <img src="images/hero.png" alt="Juliana's Avatar">
+        </section>
+
+        <section class="designs">
+            <h2>Check out my latest work</h2>
+            <div class="carousel" aria-label="Portfolio designs carousel">
+                <button class="carousel-arrow carousel-arrow-left" type="button" aria-label="Show previous design">
+                    <img src="images/icons/left-arrow.png" alt="">
+                </button>
+                <div class="carousel-track">
+                    <figure class="carousel-item">
+                        <img src="images/designs/Tacos and Fellowship.png" alt="Tacos and Fellowship invitation in red background">
+                        <figcaption>Tacos and Fellowship invitation in red background</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/Family History Activity.png" alt="Family History Activity invitation in Portuguese in dark green background">
+                        <figcaption>Family History activity invitation in Portuguese in dark green background</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/GE Award.png" alt="2026 Gonzales Elementary Award Cerimony invitation">
+                        <figcaption>2026 Gonzales Elementary Award Cerimony invitation</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/Easter Activity.png" alt="Easter Service invitation with Jesus Christ leaving tomb">
+                        <figcaption>Easter Service invitation with Jesus Christ leaving tomb</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/Relief Society Quote.png" alt="Relief Society 184th aniversary celebration quote">
+                        <figcaption>Relief Society 184th aniversary celebration quote</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/Esther Wedding.png" alt="Wedding invitation with customized illustration">
+                        <figcaption>Wedding invitation with customized illustration</figcaption>
+                    </figure>
+                    <figure class="carousel-item">
+                        <img src="images/designs/Relief Society 184 years.png" alt="Relief Society 184th year celebration">
+                        <figcaption>Relief Society 184th year celebration</figcaption>
+                    </figure>
+                    
+                </div>
+                <button class="carousel-arrow carousel-arrow-right" type="button" aria-label="Show next design">
+                    <img src="images/icons/right-arrow.png" alt="">
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Juliana Jesus Lemos</p>
+    </footer>
+    <script>
+        const carousel = document.querySelector(".carousel");
+        const items = Array.from(document.querySelectorAll(".carousel-item"));
+        const previousButton = document.querySelector(".carousel-arrow-left");
+        const nextButton = document.querySelector(".carousel-arrow-right");
+        let activeIndex = 0;
+
+        function updateCarousel() {
+            items.forEach((item, index) => {
+                item.className = "carousel-item";
+                item.setAttribute("aria-hidden", "true");
+
+                if (index === activeIndex - 1) {
+                    item.classList.add("is-visible", "is-prev");
+                    item.removeAttribute("aria-hidden");
+                }
+
+                if (index === activeIndex) {
+                    item.classList.add("is-visible", "is-current");
+                    item.removeAttribute("aria-hidden");
+                }
+
+                if (index === activeIndex + 1) {
+                    item.classList.add("is-visible", "is-next");
+                    item.removeAttribute("aria-hidden");
+                }
+            });
+
+            previousButton.disabled = activeIndex === 0;
+            nextButton.disabled = activeIndex === items.length - 1;
+            carousel.dataset.active = activeIndex + 1;
+        }
+
+        previousButton.addEventListener("click", () => {
+            activeIndex = Math.max(activeIndex - 1, 0);
+            updateCarousel();
+        });
+
+        nextButton.addEventListener("click", () => {
+            activeIndex = Math.min(activeIndex + 1, items.length - 1);
+            updateCarousel();
+        });
+
+        updateCarousel();
+    </script>
+</body>
+</html>
